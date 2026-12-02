@@ -31,14 +31,14 @@ public class AuthController {
         }
 
         Usuario nuevo = new Usuario();
-        nuevo.setNombre(request.getNombre()); // GUARDAMOS EL NOMBRE
+        nuevo.setNombre(request.getNombre());
         nuevo.setEmail(request.getEmail());
         nuevo.setPassword(passwordEncoder.encode(request.getPassword()));
         nuevo.setToken(UUID.randomUUID().toString());
 
         usuarioRepository.save(nuevo);
 
-        // Devolvemos un JSON con el token y el nombre
+
         return ResponseEntity.ok(new AuthResponse(nuevo.getToken(), nuevo.getNombre()));
     }
 
@@ -60,7 +60,7 @@ public class AuthController {
         usuario.setToken(nuevoToken);
         usuarioRepository.save(usuario);
 
-        // Devolvemos un JSON con el token y el nombre
+
         return ResponseEntity.ok(new AuthResponse(usuario.getToken(), usuario.getNombre()));
     }
 }

@@ -28,10 +28,8 @@ public class ResiduoController {
         String nombreFiltro = (search != null && !search.trim().isEmpty()) ? search.trim() : null;
         String categoriaFiltro = (categoria != null && !categoria.equals("Todos") && !categoria.isEmpty()) ? categoria : null;
 
-        // Buscamos en la entidad Residuo
         List<Residuo> resultados = residuoRepository.buscarConFiltros(nombreFiltro, categoriaFiltro);
 
-        // Los convertimos al DTO que React entiende
         List<ResiduoDTO> resultadosDTO = resultados.stream().map(r -> new ResiduoDTO(
                 r.getId(),
                 r.getNombre(),

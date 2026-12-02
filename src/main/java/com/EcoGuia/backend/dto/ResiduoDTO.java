@@ -16,7 +16,6 @@ public class ResiduoDTO {
         this.contenedor = contenedor;
         this.descripcion = descripcion;
 
-        // Traducimos el color de la base de datos al que espera React
         this.color = traducirColor(contenedor);
         this.simbolo = generarSimbolo(nombre);
     }
@@ -28,12 +27,12 @@ public class ResiduoDTO {
         if (color.contains("azul")) return "blue";
         if (color.contains("verde")) return "green";
         if (color.contains("marrón") || color.contains("marron")) return "brown";
-        return "red"; // Para pilas o especiales
+        return "red";
     }
 
     private String generarSimbolo(String nombre) {
         if (nombre == null) return "OBJ";
-        return nombre.substring(0, 3).toUpperCase(); // Coge las 3 primeras letras
+        return nombre.substring(0, 3).toUpperCase();
     }
 
     // Getters

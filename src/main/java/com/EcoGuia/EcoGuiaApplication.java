@@ -19,36 +19,35 @@ public class EcoGuiaApplication {
 	@Bean
 	CommandLineRunner initData(ResiduoRepository residuoRepo, CategoriaRepository catRepo) {
 		return args -> {
-			// Si la tabla está vacía, insertamos los datos de prueba
+
 			if (residuoRepo.count() == 0) {
 
-				// 1. Creamos las categorías CON SU color_hex (obligatorio)
 				Categoria envases = new Categoria();
 				envases.setNombre("Envases");
-				envases.setColorHex("#FFF0B8"); // Amarillo
+				envases.setColorHex("#FFF0B8");
 				catRepo.save(envases);
 
 				Categoria papel = new Categoria();
 				papel.setNombre("Papel");
-				papel.setColorHex("#DCECFF"); // Azul
+				papel.setColorHex("#DCECFF");
 				catRepo.save(papel);
 
 				Categoria vidrio = new Categoria();
 				vidrio.setNombre("Vidrio");
-				vidrio.setColorHex("#D9F0DF"); // Verde
+				vidrio.setColorHex("#D9F0DF");
 				catRepo.save(vidrio);
 
 				Categoria organico = new Categoria();
 				organico.setNombre("Orgánico");
-				organico.setColorHex("#EADFCF"); // Marrón
+				organico.setColorHex("#EADFCF");
 				catRepo.save(organico);
 
 				Categoria especiales = new Categoria();
 				especiales.setNombre("Especiales");
-				especiales.setColorHex("#F8D9D5"); // Rojo
+				especiales.setColorHex("#F8D9D5");
 				catRepo.save(especiales);
 
-				// 2. Creamos los residuos y los asociamos a sus categorías
+
 				Residuo r1 = new Residuo("Botella de plástico", "Contenedor amarillo", "Vacía y aplasta la botella.");
 				r1.setCategoria(envases);
 				residuoRepo.save(r1);
@@ -73,7 +72,7 @@ public class EcoGuiaApplication {
 				r6.setCategoria(envases);
 				residuoRepo.save(r6);
 
-				System.out.println("✅ ¡Datos de prueba insertados correctamente en la base de datos!");
+				System.out.println("Datos de prueba insertados correctamente en la base de datos");
 			}
 		};
 	}
