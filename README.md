@@ -3,7 +3,7 @@ Este repositorio contiene el backend del proyecto interdisciplinar **EcoGuía**,
 
 ---
 
-## 📑 Índice
+##  Índice
 1. [Descripción del Sistema](#1-descripción-del-sistema)
 2. [Tecnologías Utilizadas](#2-tecnologías-utilizadas)
 3. [Modelo de Datos (E/R, UML y Relacional)](#3-modelo-de-datos)
@@ -37,14 +37,17 @@ El sistema cuenta con un modelo relacional de 5 entidades principales y ofrece u
 
 ### 3.1. Esquema E/R (Entidad-Relación)
 ![Esquema E/R](src/assets/esquema_er.png)
+
 *El esquema Entidad-Relación muestra las 5 entidades del sistema. Destacan las relaciones 1:N (Categoría-Residuo, Usuario-Registro) y la relación N:M entre Residuo y PuntoLimpio. El atributo id (subrayado) actúa como clave primaria en todas las entidades.*
 
 ### 3.2. Diagrama UML
 ![Diagrama UML](src/assets/diagrama_uml.png)
+
 *El diagrama de clases UML detalla los atributos con sus tipos de datos (Long, String, Double, LocalDateTime) y los métodos de acceso. Las cardinalidades de las asociaciones reflejan las relaciones del modelo E/R, y las claves foráneas (categoria_id, usuario_id, residuo_id) están incluidas para el mapeo directo a la base de datos.*
 
 ### 3.3. Modelo Relacional
 ![Modelo Relacional](src/assets/modelo_relacional.png)
+
 *El modelo relacional muestra la estructura final de las tablas en MariaDB. Se definen las claves primarias (PK) y foráneas (FK) que garantizan la integridad referencial. La relación N:M se resuelve mediante la tabla intermedia punto_limpio_residuo, que utiliza una clave primaria compuesta por las claves foráneas de punto_limpio y residuo.*
 
 ### 3.4. Diccionario de Datos y Claves
@@ -66,6 +69,7 @@ El diseño cumple con las **3 Formas Normales (1FN, 2FN, 3FN)**:
 
 ## 4. Casos de Uso
 ![Casos de Uso](src/assets/casos_uso.png)
+
 *El diagrama refleja la lógica de la app:*
 * El actor **Usuario** puede buscar y consultar puntos limpios de forma pública.
 * Se usa `<<include>>` desde `Iniciar Sesión` hacia `Registrarse` (es obligatorio registrarse antes).
@@ -99,17 +103,20 @@ Se han implementado las 5 entidades con sus relaciones usando las anotaciones de
 Se ha desarrollado un CRUD completo (GET, POST, PUT, DELETE) para **4 entidades**, demostrando su funcionamiento mediante Postman contra la base de datos MariaDB.
 
 ### 6.1. CRUD de Residuos (`/api/residuos`)
-![Postman Residuos](assets/postman_residuos.png)
+![Postman Residuos](src/assets/postman_residuos.png)
 
 ### 6.2. CRUD de Usuarios (`/api/usuarios`)
-![Postman Usuarios](assets/postman_usuarios.png)
+![Postman Usuarios](src/assets/postman_usuarios.png)
 
 ### 6.3. CRUD de Puntos Limpios (`/api/puntos`)
-![Postman Puntos](assets/postman_puntos.png)
+![Postman Puntos](src/assets/postman_puntos.png)
 
 ### 6.4. CRUD de Categorías (`/api/categorias`)
-![Postman Categorias](assets/postman_categorias.png)
+![Postman Categorias](src/assets/postman_categorias.png)
 
 ---
 
 ## 7. Manual de Instalación
+[Manual de Instalación](src/docs/Manual-de-Instalación.pdf)
+
+[Manual de Usuario](src/docs/Manual-de-Usuario.pdf)
