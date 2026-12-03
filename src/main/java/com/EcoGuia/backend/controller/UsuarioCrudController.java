@@ -4,6 +4,7 @@ import com.EcoGuia.backend.model.Usuario;
 import com.EcoGuia.backend.repository.UsuarioRepository;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
@@ -16,6 +17,7 @@ import java.util.Optional;
 public class UsuarioCrudController {
 
     private final UsuarioRepository usuarioRepository;
+    private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
     public UsuarioCrudController(UsuarioRepository usuarioRepository) {
         this.usuarioRepository = usuarioRepository;
@@ -34,7 +36,8 @@ public class UsuarioCrudController {
 
     @PostMapping
     @Transactional
-    public Usuario crearUsuario(@Valid @RequestBody Usuario usuario) { //
+    public Usuario crearUsuario(@Valid @RequestBody Usuario usuario) {
+        usuario.setPassword(passwordEncoder.encode(usuario.getPassword()));
         return usuarioRepository.save(usuario);
     }
 
@@ -44,6 +47,9 @@ public class UsuarioCrudController {
         return usuarioRepository.findById(id).map(usuario -> {
             usuario.setNombre(usuarioActualizado.getNombre());
             usuario.setEmail(usuarioActualizado.getEmail());
+            if (usuarioActualizado.getPassword() != null && !usuarioActualizado.getPassword().isEmpty()) {
+                usuario.setPassword(passwordEncoder.encode(usuarioActualizado.getPassword()));
+            }
             return ResponseEntity.ok(usuarioRepository.save(usuario));
         }).orElseGet(() -> ResponseEntity.notFound().build());
     }

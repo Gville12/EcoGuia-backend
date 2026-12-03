@@ -1,5 +1,6 @@
 package com.EcoGuia.backend.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -24,6 +25,7 @@ public class Usuario {
     @Column(name = "token")
     private String token;
 
+    @JsonIgnore
     @Column(name = "password", nullable = false)
     private String password;
 

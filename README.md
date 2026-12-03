@@ -10,9 +10,8 @@ Este repositorio contiene el backend del proyecto interdisciplinar **EcoGuía**,
 4. [Casos de Uso](#4-casos-de-uso)
 5. [ORM y Arquitectura Backend](#5-orm-y-arquitectura-backend)
 6. [Pruebas del CRUD (Postman)](#6-pruebas-del-crud)
-7. [Manual de Instalación](#7-manual-de-instalación)
-8. [Manual de Usuario](#8-manual-de-usuario)
-9. [Gestión del Proyecto (Git y Sprints)](#9-gestión-del-proyecto)
+7. [Manual de Instalación](#7-manual-de-instalación-y-de-usuario)
+8. [Gestión del Proyecto (Git)](#8-gestión-del-proyecto)
 
 ---
 
@@ -36,17 +35,17 @@ El sistema cuenta con un modelo relacional de 5 entidades principales y ofrece u
 ## 3. Modelo de Datos
 
 ### 3.1. Esquema E/R (Entidad-Relación)
-![Esquema E/R](src/assets/esquema_er.png)
+![Esquema E/R](assets/esquema_er.png)
 
 *El esquema Entidad-Relación muestra las 5 entidades del sistema. Destacan las relaciones 1:N (Categoría-Residuo, Usuario-Registro) y la relación N:M entre Residuo y PuntoLimpio. El atributo id (subrayado) actúa como clave primaria en todas las entidades.*
 
 ### 3.2. Diagrama UML
-![Diagrama UML](src/assets/diagrama_uml.png)
+![Diagrama UML](assets/diagrama_uml.png)
 
 *El diagrama de clases UML detalla los atributos con sus tipos de datos (Long, String, Double, LocalDateTime) y los métodos de acceso. Las cardinalidades de las asociaciones reflejan las relaciones del modelo E/R, y las claves foráneas (categoria_id, usuario_id, residuo_id) están incluidas para el mapeo directo a la base de datos.*
 
 ### 3.3. Modelo Relacional
-![Modelo Relacional](src/assets/modelo_relacional.png)
+![Modelo Relacional](assets/modelo_relacional.png)
 
 *El modelo relacional muestra la estructura final de las tablas en MariaDB. Se definen las claves primarias (PK) y foráneas (FK) que garantizan la integridad referencial. La relación N:M se resuelve mediante la tabla intermedia punto_limpio_residuo, que utiliza una clave primaria compuesta por las claves foráneas de punto_limpio y residuo.*
 
@@ -68,7 +67,7 @@ El diseño cumple con las **3 Formas Normales (1FN, 2FN, 3FN)**:
 ---
 
 ## 4. Casos de Uso
-![Casos de Uso](src/assets/casos_uso.png)
+![Casos de Uso](assets/casos_uso.png)
 
 *El diagrama refleja la lógica de la app:*
 * El actor **Usuario** puede buscar y consultar puntos limpios de forma pública.
@@ -102,21 +101,38 @@ Se han implementado las 5 entidades con sus relaciones usando las anotaciones de
 
 Se ha desarrollado un CRUD completo (GET, POST, PUT, DELETE) para **4 entidades**, demostrando su funcionamiento mediante Postman contra la base de datos MariaDB.
 
-### 6.1. CRUD de Residuos (`/api/residuos`)
-![Postman Residuos](src/assets/postman_residuos.png)
+### 6.1. Endpoints Principales
+| Entidad | Endpoint | Métodos |
+| :--- | :--- | :--- |
+| **Residuo** | `/api/residuos` | GET, POST, PUT, DELETE |
+| **Usuario** | `/api/usuarios` | GET, POST, PUT, DELETE |
+| **PuntoLimpio** | `/api/puntos` | GET, POST, PUT, DELETE |
+| **Categoria** | `/api/categorias` | GET, POST, PUT, DELETE |
 
-### 6.2. CRUD de Usuarios (`/api/usuarios`)
-![Postman Usuarios](src/assets/postman_usuarios.png)
+### 6.2. CRUD de Residuos (`/api/residuos`)
+![Postman Residuos](assets/postman_residuos.png)
 
-### 6.3. CRUD de Puntos Limpios (`/api/puntos`)
-![Postman Puntos](src/assets/postman_puntos.png)
+### 6.3. CRUD de Usuarios (`/api/usuarios`)
+![Postman Usuarios](assets/postman_usuarios.png)
 
-### 6.4. CRUD de Categorías (`/api/categorias`)
-![Postman Categorias](src/assets/postman_categorias.png)
+### 6.4. CRUD de Puntos Limpios (`/api/puntos`)
+![Postman Puntos](assets/postman_puntos.png)
+
+### 6.5. CRUD de Categorías (`/api/categorias`)
+![Postman Categorias](assets/postman_categorias.png)
 
 ---
 
-## 7. Manual de Instalación
-[Manual de Instalación](src/docs/Manual-de-Instalación.pdf)
+## 7. Manual de Instalación y de Usuario
+- [Manual de Instalación](docs/Manual-de-Instalacion.pdf)
 
-[Manual de Usuario](src/docs/Manual-de-Usuario.pdf)
+- [Manual de Usuario](docs/Manual-de-Usuario.pdf)
+
+---
+
+## 8. Gestión del Proyecto
+- [Repositorio GitHub backend](https://github.com/Gville12/EcoGuia-backend)
+
+- [Repositorio GitHub Frontend-React](https://github.com/Gville12/EcoGu-a)
+
+- [Repositorio GitHub Frontend-Android](https://github.com/Gville12/EcoGuia-Android)
