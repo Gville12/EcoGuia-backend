@@ -36,16 +36,16 @@ El sistema cuenta con un modelo relacional de 5 entidades principales y ofrece u
 ## 3. Modelo de Datos
 
 ### 3.1. Esquema E/R (Entidad-Relación)
-![Esquema E/R](assets/esquema_er.png)
-*El esquema E/R muestra las 5 entidades del sistema. Destacan las relaciones 1:N (Categoría-Residuo, Usuario-Registro) y la relación N:M entre Residuo y PuntoLimpio.*
+![Esquema E/R](src/assets/esquema_er.png)
+*El esquema Entidad-Relación muestra las 5 entidades del sistema. Destacan las relaciones 1:N (Categoría-Residuo, Usuario-Registro) y la relación N:M entre Residuo y PuntoLimpio. El atributo id (subrayado) actúa como clave primaria en todas las entidades.*
 
 ### 3.2. Diagrama UML
-![Diagrama UML](assets/diagrama_uml.png)
-*El diagrama UML detalla los atributos con sus tipos de datos (`Long`, `String`, `Double`, `LocalDateTime`) y las cardinalidades de las asociaciones (`1` a `0..*`).*
+![Diagrama UML](src/assets/diagrama_uml.png)
+*El diagrama de clases UML detalla los atributos con sus tipos de datos (Long, String, Double, LocalDateTime) y los métodos de acceso. Las cardinalidades de las asociaciones reflejan las relaciones del modelo E/R, y las claves foráneas (categoria_id, usuario_id, residuo_id) están incluidas para el mapeo directo a la base de datos.*
 
 ### 3.3. Modelo Relacional
-![Modelo Relacional](assets/modelo_relacional.png)
-*Transformación al modelo relacional con las claves primarias (PK) y foráneas (FK). La relación N:M se resuelve mediante la tabla intermedia `punto_limpio_residuo`.*
+![Modelo Relacional](src/assets/modelo_relacional.png)
+*El modelo relacional muestra la estructura final de las tablas en MariaDB. Se definen las claves primarias (PK) y foráneas (FK) que garantizan la integridad referencial. La relación N:M se resuelve mediante la tabla intermedia punto_limpio_residuo, que utiliza una clave primaria compuesta por las claves foráneas de punto_limpio y residuo.*
 
 ### 3.4. Diccionario de Datos y Claves
 | Entidad | Clave Primaria | Campos | Relaciones |
@@ -65,7 +65,7 @@ El diseño cumple con las **3 Formas Normales (1FN, 2FN, 3FN)**:
 ---
 
 ## 4. Casos de Uso
-![Casos de Uso](assets/casos_uso.png)
+![Casos de Uso](src/assets/casos_uso.png)
 *El diagrama refleja la lógica de la app:*
 * El actor **Usuario** puede buscar y consultar puntos limpios de forma pública.
 * Se usa `<<include>>` desde `Iniciar Sesión` hacia `Registrarse` (es obligatorio registrarse antes).
