@@ -133,6 +133,8 @@ Se ha desarrollado un CRUD completo (GET, POST, PUT, DELETE) para **4 entidades*
 ## 8. Gestión del Proyecto
 - [Repositorio GitHub backend](https://github.com/Gville12/EcoGuia-backend)
 
+- [Sprints AED](https://github.com/users/Gville12/projects/4)
+
 - [Repositorio GitHub Frontend-React](https://github.com/Gville12/EcoGu-a)
 
 - [Repositorio GitHub Frontend-Android](https://github.com/Gville12/EcoGuia-Android)
