@@ -2,7 +2,9 @@ package com.EcoGuia.backend.controller;
 
 import com.EcoGuia.backend.model.Categoria;
 import com.EcoGuia.backend.repository.CategoriaRepository;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -31,12 +33,14 @@ public class CategoriaCrudController {
     }
 
     @PostMapping
-    public Categoria crearCategoria(@RequestBody Categoria categoria) {
+    @Transactional
+    public Categoria crearCategoria(@Valid @RequestBody Categoria categoria) {
         return categoriaRepository.save(categoria);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Categoria> actualizarCategoria(@PathVariable Long id, @RequestBody Categoria categoriaActualizada) {
+    @Transactional
+    public ResponseEntity<Categoria> actualizarCategoria(@PathVariable Long id, @Valid @RequestBody Categoria categoriaActualizada) {
         return categoriaRepository.findById(id).map(categoria -> {
             categoria.setNombre(categoriaActualizada.getNombre());
             categoria.setColorHex(categoriaActualizada.getColorHex());
@@ -46,6 +50,7 @@ public class CategoriaCrudController {
     }
 
     @DeleteMapping("/{id}")
+    @Transactional
     public ResponseEntity<Void> eliminarCategoria(@PathVariable Long id) {
         if (categoriaRepository.existsById(id)) {
             categoriaRepository.deleteById(id);

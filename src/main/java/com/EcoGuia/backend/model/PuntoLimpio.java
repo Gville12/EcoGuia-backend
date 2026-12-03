@@ -14,7 +14,6 @@ public class PuntoLimpio {
 
     @Column(nullable = false)
     private String nombre;
-
     private String direccion;
     private String municipio;
     private String horario;
